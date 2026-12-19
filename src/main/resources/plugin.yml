@@ -1,0 +1,68 @@
+name: ColorBlocks
+version: '${version}'
+main: com.fasterNL.colorblocks.ColorBlocks
+description: Paint pixels on any block
+author: fasterNL
+api-version: '1.20'
+softdepend: [LogPhysics]
+
+# colorblocks.use.<item> and colorblocks.craft.<item> are registered for every item of items.yml
+# colorblocks.limit.<N> - maximum number of loaded faces painted first by the player. The highest N counts
+permissions:
+  colorblocks.*:
+    description: Every ColorBlocks permission. Granted only explicitly, operators get the commands by their own permissions
+    default: false
+    children:
+      colorblocks.command.*: true
+      colorblocks.use.*: true
+      colorblocks.craft.*: true
+      colorblocks.erase.others: true
+  colorblocks.command.*:
+    description: Every ColorBlocks command
+    default: op
+    children:
+      colorblocks.command.reload: true
+      colorblocks.command.item: true
+      colorblocks.command.item.edit: true
+      colorblocks.command.give: true
+      colorblocks.command.craft: true
+      colorblocks.command.clear: true
+      colorblocks.command.undo: true
+      colorblocks.command.info: true
+      colorblocks.command.update: true
+  colorblocks.command.reload:
+    description: Reloads config.yml, items.yml and recipes.yml with /cb reload
+    default: op
+  colorblocks.command.item:
+    description: Opens the item menu with /cb item menu
+    default: op
+  colorblocks.command.item.edit:
+    description: Edits, creates and deletes items in the menu with /cb item menu --edit
+    default: op
+  colorblocks.command.give:
+    description: Gives items with /cb item <item> give and takes them from the item menu
+    default: op
+  colorblocks.command.craft:
+    description: Edits the craft stages of items with /cb item <item> craft and from the item menu
+    default: op
+  colorblocks.command.clear:
+    description: Removes paint with /cb clear
+    default: op
+  colorblocks.command.undo:
+    description: Undoes the last own strokes with /cb undo
+    default: true
+  colorblocks.command.info:
+    description: Shows what is installed and loaded with /cb info
+    default: op
+  colorblocks.command.update:
+    description: Updates config.yml, items.yml and recipes.yml, switches the language of their descriptions and resets them with /cb update <config>
+    default: op
+  colorblocks.erase.others:
+    description: Erases paint that other players painted first
+    default: op
+  colorblocks.use.*:
+    description: Paints and erases with every item of items.yml
+    default: true
+  colorblocks.craft.*:
+    description: Crafts the stages of every item of items.yml
+    default: true

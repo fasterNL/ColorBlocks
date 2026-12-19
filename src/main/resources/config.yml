@@ -1,0 +1,63 @@
+#####----------------- config.yml -----------------#####
+#
+#  Discord - https://discord.gg/m2eq8BkCXM (и да, он полностью поддерживает русский язык)
+#
+#  Commands:
+#    /cb reload - reloads the plugin
+#    /cb item menu [--edit] - opens the item menu
+#      -e, --edit - with editing, offers to save items.yml when the menu closes
+#    /cb item <item> give [player] - gives the item
+#    /cb item <item> craft [stage] - opens the craft stage in a window
+#    /cb clear <block|chunk|radius:<blocks>|all> - removes paint
+#    /cb clear player <player> - removes the paint of the player
+#    /cb undo [1-20] - undoes the last strokes of the player
+#    /cb info - shows plugin information
+#    /cb update <config> [action] - updates the config. Without <action> resets it, the command has to be repeated
+#      all - adds new / removes old keys, updates descriptions and values. Your values and items stay
+#      new / outdated <key> description|value - the same for one key
+#      language ru|en - switches the language of the descriptions
+#
+#  Permissions:
+#    colorblocks.* - every permission
+#    colorblocks.command.<name> - commands: reload, item, item.edit, give, craft, clear, undo, info, update. Operators by default, undo - everyone
+#    colorblocks.use.<item> - painting and erasing with the item. Everyone by default
+#    colorblocks.craft.<item> - crafting the item. Everyone by default
+#    colorblocks.erase.others - erasing the paint of other players. Operators by default
+#    colorblocks.limit.<N> - maximum number of loaded faces of a player. Granted manually only
+#
+#  For help, suggestions or feature requests, reach out on Discord - I appreciate any activity of yours :3
+#
+#####----------------------------------------------#####
+
+# How pixels are drawn
+#   default - a display per rectangle of one color, up to one per pixel. No resource pack needed
+#   resourcepack - one display per face. Needs the ColorPack resource pack, saves a great deal of traffic and displays
+color_type: default
+
+# Number of pixels along the edge of a full block. Range: 1-64
+# A painted face changes on its next painting
+pixels_per_surface: 16
+
+# How long paint stays
+#   restart - until the server restarts. /cb reload does not remove paint
+#   infinity - until the paint is destroyed
+#   <seconds> - this many seconds after painting
+color_block_lifetime: restart
+
+# Maximum number of paint displays in loaded chunks. 0 - no limit
+# Over the limit the oldest faces disappear. The one painted last always stays
+max_color_blocks: 5000
+
+# Sends anonymous plugin statistics to bstats.org
+# The common switch for all plugins - plugins/bStats/config.yml
+bstats_data: true
+
+# Serves the resource pack to players. Needs an open port: <server_port> + 1
+pack_server: false
+
+# Checks for new plugin versions every 5 minutes. No server data is sent
+# Reports in the console and in /cb info
+update_check: true
+
+# Version of the file for /cb update, do not change
+config_version: "1.0.0:1.0.0"

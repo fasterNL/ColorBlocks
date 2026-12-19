@@ -1,0 +1,56 @@
+#####----------------- recipes.yml -----------------#####
+#
+#  Crafts of the items. /cb item <item> craft [stage] edits them in game
+#  stage_1 makes the item, every next stage takes the item of the stage before
+#  Keys 0-8 - the slots of the 3x3 grid, row by row from the top left. Special names:
+#    brush - the item made by the stage before
+#    dye - any dye
+#
+#####-----------------------------------------------#####
+
+brush:
+  stage_1:
+    '1': WHITE_WOOL
+    '4': STICK
+  stage_2:
+    '4': brush
+    '5': dye
+fine_brush:
+  stage_1:
+    '1': FEATHER
+    '4': STICK
+  stage_2:
+    '4': brush
+    '5': dye
+wide_brush:
+  stage_1:
+    '0': WHITE_WOOL
+    '1': WHITE_WOOL
+    '2': WHITE_WOOL
+    '4': STICK
+  stage_2:
+    '4': brush
+    '5': dye
+spray_can:
+  stage_1:
+    '1': IRON_NUGGET
+    '4': IRON_INGOT
+  stage_2:
+    '4': brush
+    '5': dye
+bucket:
+  stage_1:
+    '1': WHITE_WOOL
+    '3': IRON_INGOT
+    '5': IRON_INGOT
+    '7': IRON_INGOT
+  stage_2:
+    '4': brush
+    '5': dye
+eraser:
+  stage_1:
+    '1': SLIME_BALL
+    '4': STICK
+
+# Version of the file for /cb update, do not change
+config_version: "1.0.0:1.0.0"

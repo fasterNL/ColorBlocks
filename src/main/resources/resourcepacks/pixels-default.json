@@ -1,0 +1,20 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "colorblocks:font/pixel.png",
+      "ascent": 9,
+      "height": 10,
+      "chars": [
+        "󰀀"
+      ]
+    },
+    {
+      "type": "space",
+      "advances": {
+        "󰀁": 9,
+        "󰀂": -1
+      }
+    }
+  ]
+}

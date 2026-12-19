@@ -1,0 +1,5 @@
+# Line endings are fixed here, so they do not depend on the Git settings of each machine
+* text=auto eol=lf
+*.bat text eol=crlf
+*.jar binary
+*.png binary

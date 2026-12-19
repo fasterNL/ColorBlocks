@@ -1,0 +1,106 @@
+#####----------------- items.yml -----------------#####
+#
+#  Items can also be changed in game: /cb item menu --edit
+#
+#  <name>: the item name, the start of the item section:
+#    type: how the item paints:
+#      stick - paints
+#      erase - removes paint
+#      fill - fills the area of one color around the clicked pixel within the face
+#    material: the item material, for example STICK
+#    name: the item name, by default the id
+#    lore: the item description. A new line - with \n or as a list:
+#      - ""
+#      - ""
+#    cmd: the custom model data number. Required for an item with a model. Range: 1-9999
+#    model: a model from plugins/ColorBlocks/resourcepacks/Resource. Textures with the _color suffix take the item color:
+#      <name>.bbmodel - a Blockbench model
+#      <name>_color.png - a flat layer over the vanilla stick, or over <name>.png when it is there
+#    hex_texture: whether the model shows the item color. Before 1.21.4 - the nearest of the 16 dye colors
+#    color_copy: whether the item copies the color of a pixel by Shift+RMB
+#    radius: the stroke width: radius + 1 pixels. Range: 0-12. Not for fill items
+#    shape: circle, square or spray (35% of the pixels of a circle). Not for fill items
+#      spray:<N> - N% of the pixels fade toward the edge of the brush, at the edge - by N%. Range: 0-100. Not for erase items
+#    color: "#RRGGBB" or random. A dye in a craft or the pipette gives the item its own color
+#    effect: stroke particles. Format: "<pixel|item>:<x>,<y>,<z>" or none
+#      pixel - at the painted pixel
+#      item - at the item in hand
+#      <x>,<y>,<z> - the offset in blocks
+#    sound: the stroke sound, for example "block.wool.place"
+#
+#####---------------------------------------------#####
+
+# A stick with a tip of the item color. Paints a spot 2 pixels wide and copies a color by Shift+RMB
+brush:
+  type: stick
+  material: STICK
+  name: "Brush"
+  cmd: 1
+  model: brush
+  hex_texture: true
+  color_copy: true
+  radius: 1
+  color: "#FFFFFF"
+  effect: pixel:0,0,0
+  sound: ""
+
+# Paints one pixel
+fine_brush:
+  type: stick
+  material: STICK
+  name: "Fine Brush"
+  cmd: 1
+  model: brush
+  hex_texture: true
+  radius: 0
+  color: "#FFFFFF"
+  effect: pixel:0,0,0
+  sound: ""
+
+# Paints a spot 5 pixels wide
+wide_brush:
+  type: stick
+  material: STICK
+  name: "Wide Brush"
+  cmd: 1
+  model: brush
+  hex_texture: true
+  radius: 4
+  color: "#FFFFFF"
+  effect: pixel:0,0,0
+  sound: ""
+
+# Paints 35% of the pixels of a circle 5 pixels wide
+spray_can:
+  type: stick
+  material: STICK
+  name: "Spray Can"
+  cmd: 2
+  model: spray_can
+  hex_texture: true
+  radius: 4
+  shape: spray:40
+  color: "#FFFFFF"
+  effect: item:0.4,0.2,-0.2
+  sound: ""
+
+# Fills the area of one color around the clicked pixel
+bucket:
+  type: fill
+  material: HEART_OF_THE_SEA
+  name: "Paint Bucket"
+  color: "#FFFFFF"
+  effect: pixel:0,0,0
+  sound: "item.bucket.empty"
+
+# Removes paint in a spot 3 pixels wide
+eraser:
+  type: erase
+  material: FEATHER
+  name: "Eraser"
+  radius: 2
+  effect: none
+  sound: ""
+
+# Version of the file for /cb update, do not change
+config_version: "1.0.0:1.0.0"
